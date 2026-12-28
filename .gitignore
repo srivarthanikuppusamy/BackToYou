@@ -1,0 +1,12 @@
+
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+uploads/*
+!uploads/.gitkeep
+*.db
+backup/
+*_backup.*
