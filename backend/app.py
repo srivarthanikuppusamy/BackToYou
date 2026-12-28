@@ -75,14 +75,6 @@ CORS(
     }
 )
 
-CORS(
-    app,
-    origins=[
-        origin.strip()
-        for origin in allowed_origins.split(",")
-        if origin.strip()
-    ]
-)
 
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
