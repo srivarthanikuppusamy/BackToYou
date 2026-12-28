@@ -55,9 +55,24 @@ app.config["MAX_CONTENT_LENGTH"] = MAX_IMAGE_SIZE
 
 # Local development defaults. Set BACKTOYOU_ALLOWED_ORIGINS
 # to your deployed frontend URL when deploying.
-allowed_origins = os.getenv(
-    "BACKTOYOU_ALLOWED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173"
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "BACKTOYOU_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173"
+    ).split(",")
+    if origin.strip()
+]
+
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": allowed_origins,
+            "methods": ["GET", "POST", "PATCH", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization"],
+        }
+    }
 )
 
 CORS(
